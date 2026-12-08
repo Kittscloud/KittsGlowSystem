@@ -30,8 +30,8 @@ All required files can be found in the [`latest release`](https://github.com/Kit
 - `KittsGlowSystem-MongoDB.dll` (latest version)
 - `DnsClient.dll` (`v1.6.1` or later)
 - `Microsoft.Extensions.Logging.Abstractions.dll` (`v2.0.0` or later)
-- `MongoDB.Bson.dll` (`v3.10.0` or later)
-- `MongoDB.Driver.dll` (`v3.10.0` or later)
+- `MongoDB.Bson.dll` (`v3.14.1` or later)
+- `MongoDB.Driver.dll` (`v3.14.1` or later)
 
 **Installation**
 - Place `KittsGlowSystem-MongoDB.dll` in your `plugins` folder.
