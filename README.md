@@ -92,13 +92,23 @@ A really simple example of using this plugin could be the colour being changed t
 ```cssharp
 public override void OnPlayerJumped(PlayerJumpedEventArgs ev)
 {
-    ev.Player.GetGlowData().GlowColour = ColourTypes.Random().EnumColour;
-
-    // If you're not using MonogoDB you will need to update the JsonCache as shown below
-    DatabaseJson.SaveJsonCache();
-    // If you are using MongoDB it will automatically update to the database
+    ev.Player.SetGlowColour(ColourTypes.Random().EnumColour);
 }
 ```
+### GlowManager Class
+| Parameter / Method          | Type / Return Type | Description                                                                  |
+|-----------------------------|--------------------|------------------------------------------------------------------------------|
+| `SetGlowColour(Colour)`     | `void`             | Sets the player's glow colour using a `Colour` enum value.                   |
+| `SetGlowColour(ColourInfo)` | `void`             | Sets the player's glow colour using a `ColourInfo` object.                   |
+| `ResetGlow()`               | `void`             | Resets the player's glow settings to their default values and disables glow. |
+| `SetGlowEnabled(bool)`      | `void`             | Sets whether the player's glow is enabled.                                   |
+| `ToggleGlowEnabled()`       | `bool`             | Toggles the player's glow state and returns the resulting state.             |
+| `SetGlowRange(int)`         | `void`             | Sets the player's glow range.                                                |
+| `SetGlowIntensity(int)`     | `void`             | Sets the player's glow intensity.                                            |
+| `SetGlowShadowEnabled(bool)`| `void`             | Sets whether shadows are enabled for the player's glow.                      |
+| `ToggleGlowShadowEnabled()` | `bool`             | Toggles the player's glow shadow state and returns the resulting state.      |
+| `SetGlowPulseEnabled(bool)` | `void`             | Sets whether the player's glow pulsing effect is enabled.                    |
+| `ToggleGlowPulseEnabled()`  | `bool`             | Toggles the player's glow pulsing state and returns the resulting state.     |
 
 ## Found a bug or have feedback?
 If you have found a bug please make an issue on GitHub or the quickest way is to message me on discord at `kittscloud`.

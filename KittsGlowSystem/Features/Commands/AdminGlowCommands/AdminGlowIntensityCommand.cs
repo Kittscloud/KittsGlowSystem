@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsGlowSystem.Features.Database;
-using KittsGlowSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -32,15 +30,9 @@ internal sealed class AdminGlowIntensityCommand : ICommand
             return false;
         }
 
-        GlowData data = player.GetGlowData();
+        player.SetGlowIntensity(newIntensity);
 
-        data.Intensity = newIntensity;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
-
-        response = $"Glow intensity is now {data.Intensity}.";
+        response = $"Glow intensity is now {newIntensity}.";
 
         Log.Debug("GlowToggleCommand", Player.Get(sender)?.DisplayName);
         return true;

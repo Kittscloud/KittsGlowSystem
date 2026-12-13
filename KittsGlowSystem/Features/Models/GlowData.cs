@@ -19,6 +19,7 @@ public sealed class GlowData
 
     public Colour GlowColour = Colour.Clear;
     public bool ShadowEnabled = true;
+    public bool PulseEnabled = false;
     public float Range = 8f;
     public float Intensity = 2f;
 }

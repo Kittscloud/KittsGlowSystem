@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsGlowSystem.Features.Database;
-using KittsGlowSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -26,17 +24,7 @@ internal sealed class AdminGlowResetCommand : ICommand
             return false;
         }
 
-        GlowData data = player.GetGlowData();
-
-        data.GlowEnabled = false;
-        data.GlowColour = Enums.Colour.Clear;
-        data.ShadowEnabled = true;
-        data.Intensity = 2f;
-        data.Range = 8f;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
+        player.ResetGlow();
 
         response = $"Reset {player.DisplayName}'s glow";
 

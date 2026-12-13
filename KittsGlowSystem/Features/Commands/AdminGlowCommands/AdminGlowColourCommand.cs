@@ -1,5 +1,4 @@
 ﻿using CommandSystem;
-using KittsGlowSystem.Features.Database;
 using KittsGlowSystem.Features.Models;
 using KittsGlowSystem.Features.Types;
 using LabApi.Features.Wrappers;
@@ -34,11 +33,7 @@ internal sealed class AdminGlowColourCommand : ICommand
             return false;
         }
 
-        player.GetGlowData().GlowColour = colour.EnumColour;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
+        player.SetGlowColour(colour.EnumColour);
 
         response = $"Badge colour set to {colour.EnumColour}.";
 

@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsGlowSystem.Features.Database;
-using KittsGlowSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -14,15 +12,9 @@ internal sealed class GlowToggleCommand : ICommand
 
     public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
     {
-        GlowData data = Player.Get(sender).GetGlowData();
+        bool newToggle = Player.Get(sender).ToggleGlowEnabled();
 
-        data.GlowEnabled = !data.GlowEnabled;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
-
-        response = $"Glow {(data.GlowEnabled ? "enabled" : "disabled")}.";
+        response = $"Glow {(newToggle ? "enabled" : "disabled")}.";
 
         Log.Debug("GlowToggleCommand", Player.Get(sender)?.DisplayName);
         return true;

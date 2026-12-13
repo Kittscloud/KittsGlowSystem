@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsGlowSystem.Features.Database;
-using KittsGlowSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -32,15 +30,9 @@ internal sealed class AdminGlowRangeCommand : ICommand
             return false;
         }
 
-        GlowData data = player.GetGlowData();
+        player.SetGlowRange(newRange);
 
-        data.Range = newRange;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
-
-        response = $"Glow range is now {data.Range}.";
+        response = $"Glow range is now {newRange}.";
 
         Log.Debug("GlowToggleCommand", Player.Get(sender)?.DisplayName);
         return true;

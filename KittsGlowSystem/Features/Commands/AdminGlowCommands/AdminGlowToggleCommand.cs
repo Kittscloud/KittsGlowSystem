@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsGlowSystem.Features.Database;
-using KittsGlowSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -26,15 +24,9 @@ internal sealed class AdminGlowToggleCommand : ICommand
             return false;
         }
 
-        GlowData data = player.GetGlowData();
+        bool newToggle = player.ToggleGlowEnabled();
 
-        data.GlowEnabled = !data.GlowEnabled;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
-
-        response = $"Glow {(data.GlowEnabled ? "enabled" : "disabled")}.";
+        response = $"Glow {(newToggle ? "enabled" : "disabled")}.";
 
         Log.Debug("AdminGlowToggleCommand", Player.Get(sender)?.DisplayName);
         return true;

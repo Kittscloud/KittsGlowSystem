@@ -1,7 +1,10 @@
 # KittsGlowSystem Changelog
 
-## Version 0.1.7
-- Updated `Dependencies` - Updated to the latest dependencies.
+## Version 0.2.0-beta1
+- Added `Role` colour - Added a colour that sets glow to player's role.
+- Added `Pulse` glow - Added a feature that pulses glow.
+- Added `GlowManager` - Added qucik functions to change glow data.
+- Updated `Dependencies` - Updated to the pre-release dependencies.
 
 ## Version 0.1.6
 - Fixed `CoroutineHandle` - Fixed a bug where killing all coroutines would kill the plugin.

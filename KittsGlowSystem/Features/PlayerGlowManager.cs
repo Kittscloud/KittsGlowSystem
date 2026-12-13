@@ -16,6 +16,7 @@ internal sealed class PlayerGlowManager
     private readonly Dictionary<Player, LightSourceToy> _playerLights = [];
     private readonly Dictionary<Player, GlowData> _cachedGlowData = [];
     private readonly Dictionary<Player, CoroutineHandle> _colourHandles = [];
+    private readonly Dictionary<Player, CoroutineHandle> _pulsatingHandles = [];
 
     private CoroutineHandle _handle;
     private float _nextCheck;
@@ -49,6 +50,12 @@ internal sealed class PlayerGlowManager
                 Timing.KillCoroutines(handle);
 
         _colourHandles.Clear();
+
+        foreach (CoroutineHandle handle in _pulsatingHandles.Values)
+            if (handle.IsRunning)
+                Timing.KillCoroutines(handle);
+
+        _pulsatingHandles.Clear();
 
         _running = false;
 
@@ -115,13 +122,19 @@ internal sealed class PlayerGlowManager
 
             bool colourChanged = cached == null || cached.GlowColour != data.GlowColour;
             bool enabledChanged = cached == null || cached.GlowEnabled != data.GlowEnabled;
+            bool pulseChanged = cached == null || cached.PulseEnabled != data.PulseEnabled;
 
-            if (colourChanged || enabledChanged)
+            if (colourChanged || enabledChanged || pulseChanged)
             {
                 if (_colourHandles.TryGetValue(player, out CoroutineHandle colourHandle) && colourHandle.IsRunning)
                     Timing.KillCoroutines(colourHandle);
 
                 _colourHandles.Remove(player);
+
+                if (_pulsatingHandles.TryGetValue(player, out CoroutineHandle pulsatingHandle) && pulsatingHandle.IsRunning)
+                    Timing.KillCoroutines(pulsatingHandle);
+
+                _pulsatingHandles.Remove(player);
 
                 _colourHandles[player] = Timing.RunCoroutine(TransitionGlow(
                     player,
@@ -155,7 +168,7 @@ internal sealed class PlayerGlowManager
         Colour newColour
     )
     {
-        Color start = wasEnabled ? ColourTypes.Get(oldColour).Colour : Color.clear;
+        Color start = wasEnabled ? ColourTypes.Get(oldColour).Colour(player) : Color.clear;
 
         float duration = 0.5f;
         float elapsed = 0f;
@@ -165,7 +178,7 @@ internal sealed class PlayerGlowManager
             float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
 
             Color target = isEnabled
-                ? ColourTypes.Get(newColour).Colour
+                ? ColourTypes.Get(newColour).Colour(player)
                 : Color.clear;
 
             light.Color = Color.Lerp(start, target, t);
@@ -182,7 +195,7 @@ internal sealed class PlayerGlowManager
 
         if (newColour != Colour.Rainbow)
         {
-            light.Color = ColourTypes.Get(newColour).Colour;
+            light.Color = ColourTypes.Get(newColour).Colour(player);
             Log.Debug("PlayerGlowManager.TransitionGlow", $"{oldColour} {newColour}");
             yield break;
         }
@@ -194,9 +207,61 @@ internal sealed class PlayerGlowManager
             if (!data.GlowEnabled || data.GlowColour != Colour.Rainbow)
                 yield break;
 
-            light.Color = ColourTypes.Get(Colour.Rainbow).Colour;
+            light.Color = ColourTypes.Get(Colour.Rainbow).Colour();
 
             yield return Timing.WaitForOneFrame;
+        }
+
+        if (player.GetGlowData().PulseEnabled)
+        {
+            _pulsatingHandles[player] = Timing.RunCoroutine(
+                Pulsate(player, light)
+            );
+
+            yield break;
+        }
+    }
+
+    private IEnumerator<float> Pulsate(Player player, LightSourceToy light)
+    {
+        const float duration = 1f;
+
+        while (player != null)
+        {
+            GlowData data = player.GetGlowData();
+
+            if (!data.GlowEnabled || !data.PulseEnabled)
+                yield break;
+
+            Color colour = ColourTypes.Get(data.GlowColour).Colour(player);
+
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+
+                light.Color = Color.Lerp(colour, Color.clear, t);
+
+                elapsed += Time.deltaTime;
+                yield return Timing.WaitForOneFrame;
+            }
+
+            light.Color = Color.clear;
+
+            elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+
+                light.Color = Color.Lerp(Color.clear, colour, t);
+
+                elapsed += Time.deltaTime;
+                yield return Timing.WaitForOneFrame;
+            }
+
+            light.Color = colour;
         }
     }
 }

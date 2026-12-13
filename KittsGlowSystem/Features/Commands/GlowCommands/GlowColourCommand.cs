@@ -1,5 +1,4 @@
 ﻿using CommandSystem;
-using KittsGlowSystem.Features.Database;
 using KittsGlowSystem.Features.Models;
 using KittsGlowSystem.Features.Types;
 using LabApi.Features.Wrappers;
@@ -28,11 +27,7 @@ internal sealed class GlowColourCommand : ICommand
             return false;
         }
 
-        Player.Get(sender).GetGlowData().GlowColour = colour.EnumColour;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
+        Player.Get(sender).SetGlowColour(colour.EnumColour);
 
         response = $"Glow colour set to {colour.EnumColour}.";
 

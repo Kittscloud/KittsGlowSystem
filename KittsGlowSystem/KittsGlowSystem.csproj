@@ -26,12 +26,15 @@
 		<Title>Kitts Glow System</Title>
 		<Description>KittsGlowSystem is a tool that adds player glowing for SCP Secret Laboratory using LabAPI.</Description>
 		<Authors>Kittscloud</Authors>
-		<Version>0.1.7</Version>
+		<Version>0.2.0-beta1</Version>
+		<FileVersion>0.2.0-beta1</FileVersion>
+		<PackageVersion>0.2.0-beta1</PackageVersion>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE</PackageLicenseFile>
 		<PackageTags>badges;badge-system;badge-manager;badge-management;player-badges;custom-badges;roles;permissions;cosmetics;player-customization;SCP-SL;plugin;game-server;server-management;administration;moderation;gaming-tools;</PackageTags>
 		<RepositoryUrl>https://github.com/Kittscloud/KittsGlowSystem</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/Kittscloud/KittsGlowSystem</PackageProjectUrl>
 		<Copyright>Copyright © Kittscloud 2026</Copyright>
 	</PropertyGroup>
 
@@ -64,7 +67,7 @@
 	
 	<!-- NuGet Packages -->
     <ItemGroup>
-		<!-- <PackageReference Include="Northwood.LabAPI" Version="1.2.0" /> -->
+		<PackageReference Include="Northwood.LabAPI" Version="2.0.0-beta.2" />
 		<PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
 
 		<PackageReference Condition=" '$(Configuration)' == 'Release' " Include="Newtonsoft.Json" Version="13.0.4" />
@@ -73,8 +76,7 @@
 
 	<!-- References -->
 	<ItemGroup>
-		<Reference Include="Northwood.SCPSL" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Northwood.SCPSL.dll" Publicize="true" />
-		<Reference Include="LabApi" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\LabApi.dll" />
+		<Reference Include="Northwood.SCPSL" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Northwood.SCPSL.dll" />
 		<Reference Include="DigitalDust" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\DigitalDust.dll" />
 		<Reference Include="CommandSystem.Core" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\CommandSystem.Core.dll" />
 		<Reference Include="Mirror" HintPath="..\..\$Resources\Local Admin Server\SCPSL_Data\Managed\Mirror.dll" />

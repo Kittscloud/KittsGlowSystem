@@ -33,5 +33,6 @@ public enum Colour : ushort
     Teal = 29,
     LightRed = 30,
     SilverBlue = 31,
-    PoliceBlue = 32
+    PoliceBlue = 32,
+    Role = 33
 }

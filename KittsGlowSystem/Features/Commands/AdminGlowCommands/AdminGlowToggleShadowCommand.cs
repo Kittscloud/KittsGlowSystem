@@ -1,6 +1,4 @@
 ﻿using CommandSystem;
-using KittsGlowSystem.Features.Database;
-using KittsGlowSystem.Features.Models;
 using LabApi.Features.Wrappers;
 using System;
 
@@ -26,15 +24,9 @@ internal sealed class AdminGlowToggleShadowCommand : ICommand
             return false;
         }
 
-        GlowData data = player.GetGlowData();
+        bool newToggle = player.ToggleGlowShadowEnabled();
 
-        data.ShadowEnabled = !data.ShadowEnabled;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
-
-        response = $"Glow Shadow {(data.ShadowEnabled ? "enabled" : "disabled")}.";
+        response = $"Glow Shadow {(newToggle ? "enabled" : "disabled")}.";
 
         Log.Debug("GlowToggleCommand", Player.Get(sender)?.DisplayName);
         return true;
