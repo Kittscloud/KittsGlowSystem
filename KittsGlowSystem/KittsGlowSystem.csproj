@@ -26,9 +26,9 @@
 		<Title>Kitts Glow System</Title>
 		<Description>KittsGlowSystem is a tool that adds player glowing for SCP Secret Laboratory using LabAPI.</Description>
 		<Authors>Kittscloud</Authors>
-		<Version>0.2.0-beta2</Version>
-		<FileVersion>0.2.0-beta2</FileVersion>
-		<PackageVersion>0.2.0-beta2</PackageVersion>
+		<Version>0.2.0-beta3</Version>
+		<FileVersion>0.2.0-beta3</FileVersion>
+		<PackageVersion>0.2.0-beta3</PackageVersion>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE</PackageLicenseFile>

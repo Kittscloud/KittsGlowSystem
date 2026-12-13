@@ -1,5 +1,8 @@
 # KittsGlowSystem Changelog
 
+## Version 0.2.0-beta3
+- Fixed `Version` - Fixed version string.
+
 ## Version 0.2.0-beta2
 - Fixed `SetGlowEnabled` - Fixed `isEnabled` inside function.
 - Fixed `SetGlowShadowEnabled` - Fixed `isEnabled` inside function.
