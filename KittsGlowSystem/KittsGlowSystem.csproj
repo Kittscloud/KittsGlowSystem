@@ -26,13 +26,13 @@
 		<Title>Kitts Glow System</Title>
 		<Description>KittsGlowSystem is a tool that adds player glowing for SCP Secret Laboratory using LabAPI.</Description>
 		<Authors>Kittscloud</Authors>
-		<Version>0.2.0-beta1</Version>
-		<FileVersion>0.2.0-beta1</FileVersion>
-		<PackageVersion>0.2.0-beta1</PackageVersion>
+		<Version>0.2.0-beta2</Version>
+		<FileVersion>0.2.0-beta2</FileVersion>
+		<PackageVersion>0.2.0-beta2</PackageVersion>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE</PackageLicenseFile>
-		<PackageTags>badges;badge-system;badge-manager;badge-management;player-badges;custom-badges;roles;permissions;cosmetics;player-customization;SCP-SL;plugin;game-server;server-management;administration;moderation;gaming-tools;</PackageTags>
+		<PackageTags>glows;glow-system;glow-manager;glow-management;player-glows;custom-glows;roles;permissions;cosmetics;player-customization;SCP-SL;plugin;game-server;server-management;administration;moderation;gaming-tools;</PackageTags>
 		<RepositoryUrl>https://github.com/Kittscloud/KittsGlowSystem</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/Kittscloud/KittsGlowSystem</PackageProjectUrl>
 		<Copyright>Copyright © Kittscloud 2026</Copyright>

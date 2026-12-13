@@ -9,6 +9,16 @@ namespace KittsGlowSystem.Features.Types;
 
 public static class ColourTypes
 {
+    public static readonly List<string> RainbowColours =
+    [
+        "pink", "magenta", "crimson", "tomato", "orange", "yellow",
+        "lime", "emerald", "light_green", "mint",
+        "blue_green", "aqua", "cyan",
+        "aqua", "blue_green", "mint", "green", "light_green",
+        "emerald", "lime", "yellow", "orange", "tomato",
+        "crimson", "magenta"
+    ];
+
     public static readonly IReadOnlyDictionary<Colour, ColourInfo> ServerColours = new Dictionary<Colour, ColourInfo>
     {
         [Colour.Pink] = new("Pink", "pink", Colour.Pink, new Color(1f, 0.588235f, 0.858824f)),
@@ -52,7 +62,7 @@ public static class ColourTypes
     };
 
     public static readonly IReadOnlyDictionary<Colour, ColourInfo> All = ServerColours.Concat(GlobalColours).Concat(OtherColours).ToDictionary(x => x.Key, x => x.Value);
-    public static readonly IReadOnlyDictionary<Colour, ColourInfo> AllValid = ServerColours.Concat(GlobalColours).Concat(OtherColours).Where(x => x.Key != Colour.Clear).ToDictionary(x => x.Key, x => x.Value);
+    public static readonly IReadOnlyDictionary<Colour, ColourInfo> AllValid = ServerColours.Concat(OtherColours).Where(x => x.Key != Colour.Clear).ToDictionary(x => x.Key, x => x.Value);
 
     public static ColourInfo Get(Colour colour) => All[colour];
     public static ColourInfo GetValid(Colour colour) => AllValid[colour];
@@ -70,4 +80,22 @@ public static class ColourTypes
 
     public static bool TryGet(string value, out ColourInfo colour) =>
         _lookup.TryGetValue(value, out colour);
+
+    public static bool TryGet(Color color, out ColourInfo colour)
+    {
+        foreach (var entry in All)
+        {
+            if (entry.Key == Colour.Rainbow || entry.Key == Colour.Role)
+                continue;
+
+            if (entry.Value.CachedColour.Equals(color))
+            {
+                colour = entry.Value;
+                return true;
+            }
+        }
+
+        colour = default;
+        return false;
+    }
 }

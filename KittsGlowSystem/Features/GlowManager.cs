@@ -55,7 +55,7 @@ public static class GlowManager
     /// <param name="isEnabled">Whether the player's glow should be enabled.</param>
     public static void SetGlowEnabled(this Player player, bool isEnabled)
     {
-        player.GetGlowData().GlowEnabled = !isEnabled;
+        player.GetGlowData().GlowEnabled = isEnabled;
 
 #if !MONGODB
         DatabaseJson.SaveJsonCache();
@@ -69,11 +69,7 @@ public static class GlowManager
     /// <returns>Returns new glow state.</returns>
     public static bool ToggleGlowEnabled(this Player player)
     {
-        player.GetGlowData().GlowEnabled = !player.GetGlowData().GlowEnabled;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
+        player.SetGlowEnabled(!player.GetGlowData().GlowEnabled);
 
         return player.GetGlowData().GlowEnabled;
     }
@@ -113,7 +109,7 @@ public static class GlowManager
     /// <param name="isEnabled">Whether glow shadows should be enabled.</param>
     public static void SetGlowShadowEnabled(this Player player, bool isEnabled)
     {
-        player.GetGlowData().ShadowEnabled = !isEnabled;
+        player.GetGlowData().ShadowEnabled = isEnabled;
 
 #if !MONGODB
         DatabaseJson.SaveJsonCache();
@@ -127,11 +123,7 @@ public static class GlowManager
     /// <returns>Returns new shadow state.</returns>
     public static bool ToggleGlowShadowEnabled(this Player player)
     {
-        player.GetGlowData().ShadowEnabled = !player.GetGlowData().ShadowEnabled;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
+        player.SetGlowShadowEnabled(!player.GetGlowData().ShadowEnabled);
 
         return player.GetGlowData().ShadowEnabled;
     }
@@ -143,7 +135,7 @@ public static class GlowManager
     /// <param name="isEnabled">Whether glow pulsating should be enabled.</param>
     public static void SetGlowPusleEnabled(this Player player, bool isEnabled)
     {
-        player.GetGlowData().PulseEnabled = !isEnabled;
+        player.GetGlowData().PulseEnabled = isEnabled;
 
 #if !MONGODB
         DatabaseJson.SaveJsonCache();
@@ -157,11 +149,7 @@ public static class GlowManager
     /// <returns>Returns new puslse state.</returns>
     public static bool ToggleGlowPusleEnabled(this Player player)
     {
-        player.GetGlowData().PulseEnabled = !player.GetGlowData().PulseEnabled;
-
-#if !MONGODB
-        DatabaseJson.SaveJsonCache();
-#endif
+        player.SetGlowPusleEnabled(!player.GetGlowData().PulseEnabled);
 
         return player.GetGlowData().PulseEnabled;
     }

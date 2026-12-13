@@ -11,12 +11,12 @@ public readonly struct ColourInfo
     public string InternalName { get; }
     public Colour EnumColour { get; }
 
-    private readonly Func<Color> _colourGetter;
-    private readonly Func<Player, Color> _playerColourGetter;
-    private readonly Color? _cachedColour;
+    public readonly Func<Color> ColourGetter;
+    public readonly Func<Player, Color> PlayerColourGetter;
+    public readonly Color? CachedColour;
 
-    public Color Colour() => _cachedColour ?? _colourGetter?.Invoke() ?? Color.clear;
-    public Color Colour(Player player) => _cachedColour ?? _playerColourGetter?.Invoke(player) ?? _colourGetter?.Invoke() ?? Color.clear;
+    public Color Colour() => CachedColour ?? ColourGetter?.Invoke() ?? Color.clear;
+    public Color Colour(Player player) => CachedColour ?? PlayerColourGetter?.Invoke(player) ?? ColourGetter?.Invoke() ?? Color.clear;
 
     public ColourInfo(string name, string internalName, Colour enumColour, Color staticColour)
     {
@@ -24,9 +24,9 @@ public readonly struct ColourInfo
         InternalName = internalName;
         EnumColour = enumColour;
 
-        _colourGetter = null;
-        _playerColourGetter = null;
-        _cachedColour = staticColour;
+        ColourGetter = null;
+        PlayerColourGetter = null;
+        CachedColour = staticColour;
     }
 
     public ColourInfo(string name, string internalName, Colour enumColour, Func<Color> colourFunc)
@@ -35,9 +35,9 @@ public readonly struct ColourInfo
         InternalName = internalName;
         EnumColour = enumColour;
 
-        _colourGetter = colourFunc;
-        _playerColourGetter = null;
-        _cachedColour = null;
+        ColourGetter = colourFunc;
+        PlayerColourGetter = null;
+        CachedColour = null;
     }
 
     public ColourInfo(string name, string internalName, Colour enumColour, Func<Player, Color> dynamicColour)
@@ -46,8 +46,8 @@ public readonly struct ColourInfo
         InternalName = internalName;
         EnumColour = enumColour;
 
-        _colourGetter = null;
-        _playerColourGetter = dynamicColour;
-        _cachedColour = null;
+        ColourGetter = null;
+        PlayerColourGetter = dynamicColour;
+        CachedColour = null;
     }
 }
